@@ -15,7 +15,8 @@ export const glosario: OnboardingTour = {
     {
       target: '[data-testid="glossary-search"]',
       title: "Buscá un término",
-      content: "Escribí una palabra, como FWHM, y la lista se filtra.",
+      content:
+        "Escribí una palabra, como FWHM, y el glosario te lleva a su definición.",
       placement: "bottom",
     },
     {

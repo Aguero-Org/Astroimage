@@ -14,8 +14,7 @@ export const visor: OnboardingTour = {
     {
       target: '[data-testid="image-detail-title"]',
       title: "Ficha de la imagen",
-      content:
-        "El nombre del objeto y su catálogo, siempre a la vista sobre el visor.",
+      content: "Nombre de la imagen en el servidor",
       placement: "bottom",
     },
     {
@@ -41,7 +40,7 @@ export const visor: OnboardingTour = {
     },
     {
       target: NO_GAIA_MARKER,
-      title: "Punto violeta: sin match Gaia",
+      title: "Punto violeta: sin coincidencia en Gaia",
       content:
         "Se detectó sobre la imagen, pero Gaia no tiene un candidato factible en esa posición.",
       placement: "right",
@@ -74,7 +73,7 @@ export const visor: OnboardingTour = {
       target: '[data-testid="inspector-section-sources-toggle"]',
       title: "Fuentes",
       content:
-        "Lanzá el análisis y mirá el resumen de puntuales y extendidas. Debajo están los cruces.",
+        "Lanzá el análisis y mirá el resumen de puntuales y extendidas. Debajo están los parametros de busqueda contra Gaia",
       placement: "right",
     },
     {
