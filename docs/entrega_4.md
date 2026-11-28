@@ -15,18 +15,12 @@ El recorrido se abre desde un botón en la sección actual, se puede avanzar, re
 - El motor del recorrido es react-joyride. El overlay, el spotlight, el foco, el teclado y el posicionamiento los resuelve la librería; no se reimplementan.
 - La capa vive en `frontend/src/features/onboarding` y se monta en el shell (`routes/__root.tsx`). Los componentes de negocio no conocen el onboarding: el recorrido los busca por su `data-testid`.
 - Los recorridos son data pura (`tours/`): una lista de pasos con `target`, `title`, `content` y `placement`. Agregar un tour no toca componentes ni motor.
-- El tooltip se viste con los tokens del sistema (`bg-popover`, `border-border`, …) y el `Button`.
 - El estado (tour activo y tours completados) vive en un store Zustand; sólo los completados se persisten en `localStorage` con `zustand/middleware` persist.
-- Cada paso lleva `isFixed` para que el tooltip no agregue scroll a la página del visor.
 - Los pasos que dependen de datos presentes en pantalla (marcadores, cruces, listado) se declaran opcionales con `requires` y se omiten si el elemento no está.
-- La decisión de diseño queda en el ADR 0002 y react-joyride entra al stack permitido del frontend.
 
 ### Desafíos técnicos encontrados
-
-- El tooltip del tour estaba posicionado con `absolute` sobre el documento; en la página del visor estiraba el alto y generaba scroll vertical donde no correspondía. Se resolvió con posicionamiento fijo (`isFixed`) y centrando el paso del visor.
 - El visor carga de forma asíncrona (render, detección, cruces con Gaia y SIMBAD): un paso puede quedar sin su elemento. Se resolvió declarando esos pasos como opcionales.
 - Abrir el inspector o la exploración científica desde el recorrido sin acoplar los componentes: se hace con acciones acotadas sobre los botones reales (`tour-actions.ts`), leyendo `aria-expanded`.
-- La subida de jsdom cambió el `FormData` y rompió dos tests que enviaban archivos; se adaptaron para no depender del `Blob` del entorno de test.
 
 ---
 
