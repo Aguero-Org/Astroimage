@@ -22,6 +22,8 @@ Astroimage es una API REST autoalojada (FastAPI) y una SPA en React para procesa
 
 La pila y las reglas de arquitectura por feature están en [AGENTS.md](./AGENTS.md).
 
+[![Video demostración]()](https://www.youtube.com/watch?v=XNPdNU8iIBU)
+
 ## Funcionalidades
 
 - **SkyView y astroquery**: buscar e ingestir FITS por nombre de objeto o coordenadas (por ejemplo `M31`, `NGC 1300`).
