@@ -18,9 +18,9 @@ En definitiva, queremos que trabajar con datos astronómicos deje de sentirse co
 
 ## Introducción
 
-Astroimage es una API REST autoalojada (FastAPI) y una SPA en React para procesar y analizar imágenes espaciales en FITS. Hoy ya no es un esqueleto: incluye búsqueda e ingestión vía astroquery/SkyView, persistencia en PostgreSQL y MinIO, render configurable, visor FITS interactivo con inspector, y detección de fuentes con photutils.
+Astroimage es una API REST autoalojada (FastAPI) y una SPA en React para procesar y analizar imágenes espaciales en FITS. Incluye búsqueda e ingestión vía astroquery/SkyView, persistencia en PostgreSQL y MinIO, render configurable, visor FITS interactivo con inspector, y detección de fuentes con photutils.
 
-La pila y las reglas de arquitectura por feature están en [AGENTS.md](./AGENTS.md).
+El Stack tecnologico y las reglas de arquitectura por funcionalidad están en [AGENTS.md](./AGENTS.md).
 
 [![Video demostración]()](https://www.youtube.com/watch?v=XNPdNU8iIBU)
 
@@ -136,7 +136,7 @@ cd frontend
 pnpm test:mutation:lib
 ```
 
-Mutation testing es un análisis periódico, no un gate de CI.
+Mutation testing es un análisis periódico, fuera del ciclo común deCI.
 
 ## Docker
 
@@ -153,18 +153,11 @@ docker compose up --build
 - Consola web del object storage: http://localhost:9000 (`minioadmin` / `minioadmin`)
 
 > El stack usa [RustFS](https://rustfs.com) como servidor de objetos S3 (compatible con el
-> cliente `minio` y con el formato en disco de MinIO) porque MinIO retiró sus imágenes
-> públicas de `quay.io` y Docker Hub. El servicio de Compose se sigue llamando `minio` y
-> la app sigue hablando con él con el cliente `minio` y las variables `MINIO_*`.
->
-> Si venís de un stack con MinIO y conservás el volumen `minio_data`, corregí los permisos
-> una vez antes de `docker compose up` (RustFS corre como uid 10001):
->
-> ```bash
-> docker run --rm -v astroimage_minio_data:/data alpine chown -R 10001:10001 /data
-> ```
+> cliente `minio` y con el formato en disco de MinIO).
+> El servicio de Compose se llama `minio` y
+> la app habla con él con el cliente `minio` y las variables `MINIO_*`.
 
-La SPA en el navegador sigue llamando a la API en `http://localhost:8000` (`VITE_API_BASE_URL`). No apuntes Vite a `http://api:8000`; ese hostname solo existe dentro de la red de Compose.
+La SPA en el navegador sigue llamando a la API en `http://localhost:8000` (`VITE_API_BASE_URL`).
 
 Observabilidad (stack aparte; scrapea `/metrics` y recoge logs JSON):
 
@@ -193,9 +186,7 @@ GitHub Actions corre en pushes y pull requests a `main`, `develop`, `feature/*` 
 - **Backend**: Ruff + mypy + import-linter + pytest + `astroimage openapi export` (detección de drift) + cobertura.
 - **Frontend**: Biome + tsc + cobertura Vitest + Playwright + build (en paralelo con el backend).
 
-El job **SonarQube** no usa SonarCloud ni secretos. Levanta SonarQube Community en el runner, escanea y sube el artefacto `sonar-report`:
+El job **SonarQube** levanta SonarQube Community en el runner, escanea y sube el artefacto `sonar-report`:
 
 - `issues.json` — informe para agentes
 - `issues.md` — el mismo informe para lectura
-
-No exige el quality gate: el servidor es efímero y no tiene baseline. Un fallo del análisis sí rompe el job. El análisis local sigue en [sonar/README.md](./sonar/README.md).
